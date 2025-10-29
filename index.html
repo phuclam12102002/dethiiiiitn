@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Thử Tiếng Nga - 10 Đề</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        .navigation {
+            background: #34495e;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .test-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .test-btn {
+            padding: 8px 15px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .test-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+        .test-btn.active {
+            background: #e74c3c;
+            color: white;
+        }
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        .passage {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        .question p {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        label:hover {
+            border-color: #3498db;
+        }
+        input[type="radio"] {
+            margin-right: 12px;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            min-width: 200px;
+        }
+        .submit-btn {
+            background: #27ae60;
+            color: white;
+        }
+        .next-btn {
+            background: #3498db;
+            color: white;
+        }
+        .prev-btn {
+            background: #e67e22;
+            color: white;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            display: none;
+        }
+        .correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+        .incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+        .score {
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ĐỀ THI THỬ TIẾNG NGA</h1>
+            <p>10 Đề Thi Trắc Nghiệm - Luyện Tập Ngữ Pháp & Từ Vựng</p>
+        </div>
+
+        <div class="navigation">
+            <div class="test-selector">
+                <button class="test-btn active" onclick="switchTest(1)">Đề 1</button>
+                <button class="test-btn" onclick="switchTest(2)">Đề 2</button>
+                <button class="test-btn" onclick="switchTest(3)">Đề 3</button>
+                <button class="test-btn" onclick="switchTest(4)">Đề 4</button>
+                <button class="test-btn" onclick="switchTest(5)">Đề 5</button>
+            </div>
+            <div class="progress-info">
+                <span id="progressText">Đề 1/5</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Đề 1 -->
+            <div id="test1" class="test-content">
+                <div class="passage">
+                    <p>Я живу и работаю в Москве, (1)...... я хорошо знаю Москву. Москва -- мой родной город. Москва -- это столица России. Центр Москвы -- это Кремль, Красная площадь. Здесь (2)...... мавзолей В.И. Ленина. Я много раз бывал (3).... Красной площади. Красная площадь -- это (4)...... красивая площадь Москвы. А самый красивый новый проспект -- это проспект Калинина. Здесь магазины, кафе, кино и театры. В магазине "Мелодия" я часто (5)...... пластинки, а в "Доме книги" -- разные книгу, журналы и открытки.</p>
+                </div>
+
+                <form id="quizForm1">
+                    <div class="question">
+                        <p><strong>Câu 1:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="A"> A. если</label>
+                            <label><input type="radio" name="q1" value="B"> B. поэтому</label>
+                            <label><input type="radio" name="q1" value="C"> C. потому что</label>
+                            <label><input type="radio" name="q1" value="D"> D. чтобы</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 2:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="A"> A. был</label>
+                            <label><input type="radio" name="q2" value="B"> B. лежал</label>
+                            <label><input type="radio" name="q2" value="C"> C. находится</label>
+                            <label><input type="radio" name="q2" value="D"> D. строится</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 3:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="A"> A. из</label>
+                            <label><input type="radio" name="q3" value="B"> B. к</label>
+                            <label><input type="radio" name="q3" value="C"> C. в</label>
+                            <label><input type="radio" name="q3" value="D"> D. на</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 4:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="A"> A. сама</label>
+                            <label><input type="radio" name="q4" value="B"> B. самый</label>
+                            <label><input type="radio" name="q4" value="C"> C. сам</label>
+                            <label><input type="radio" name="q4" value="D"> D. самая</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 5:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q5" value="A"> A. был</label>
+                            <label><input type="radio" name="q5" value="B"> B. покупал</label>
+                            <label><input type="radio" name="q5" value="C"> C. купил</label>
+                            <label><input type="radio" name="q5" value="D"> D. ходил</label>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="controls">
+                    <button class="prev-btn" onclick="prevTest()" disabled>Đề Trước</button>
+                    <button class="submit-btn" onclick="checkAnswers(1)">Nộp Bài</button>
+                    <button class="next-btn" onclick="nextTest()">Đề Tiếp Theo</button>
+                </div>
+
+                <div id="result1" class="result"></div>
+            </div>
+
+            <!-- Đề 2 -->
+            <div id="test2" class="test-content hidden">
+                <div class="passage">
+                    <p>«Андрей, кого ты больше любишь: папу или маму?» -- часто (1)... меня. Трудно ответить (2)... этот вопрос. Вот если бы спросили мою маму, кого она (3)... любит: бабушку или меня? Наверное, она не ответила бы на такой вопрос. Но когда я прихожу к своим подругам, я часто думаю, а кого они (4)... больше: отца или мать? Конечно, я никогда об этом не спрашиваю. Я (5)... люблю своего папу, может быть, больше, чем маму.</p>
+                </div>
+
+                <form id="quizForm2">
+                    <div class="question">
+                        <p><strong>Câu 1:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="A"> A. просят</label>
+                            <label><input type="radio" name="q1" value="B"> B. спрашивают</label>
+                            <label><input type="radio" name="q1" value="C"> C. спросили</label>
+                            <label><input type="radio" name="q1" value="D"> D. попросили</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 2:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="A"> A. в</label>
+                            <label><input type="radio" name="q2" value="B"> B. на</label>
+                            <label><input type="radio" name="q2" value="C"> C. к</label>
+                            <label><input type="radio" name="q2" value="D"> D. из</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 3:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="A"> A. больше</label>
+                            <label><input type="radio" name="q3" value="B"> B. более</label>
+                            <label><input type="radio" name="q3" value="C"> C. много</label>
+                            <label><input type="radio" name="q3" value="D"> D. сильнее</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 4:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="A"> A. любит</label>
+                            <label><input type="radio" name="q4" value="B"> B. любишь</label>
+                            <label><input type="radio" name="q4" value="C"> C. любят</label>
+                            <label><input type="radio" name="q4" value="D"> D. любил</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>Câu 5:</strong></p>
+                        <div class="options">
+                            <label><input type="radio" name="q5" value="A"> A. очень</label>
+                            <label><input type="radio" name="q5" value="B"> B. много</label>
+                            <label><input type="radio" name="q5" value="C"> C. более</label>
+                            <label><input type="radio" name="q5" value="D"> D. сильно</label>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="controls">
+                    <button class="prev-btn" onclick="prevTest()">Đề Trước</button>
+                    <button class="submit-btn" onclick="checkAnswers(2)">Nộp Bài</button>
+                    <button class="next-btn" onclick="nextTest()">Đề Tiếp Theo</button>
+                </div>
+
+                <div id="result2" class="result"></div>
+            </div>
+
+            <!-- Các đề khác... -->
+            <div id="test3" class="test-content hidden">
+                <div class="passage">
+                    <p style="text-align: center; padding: 50px; color: #666;">
+                        Đề số 3 đang được cập nhật...
+                    </p>
+                </div>
+                <div class="controls">
+                    <button class="prev-btn" onclick="prevTest()">Đề Trước</button>
+                    <button class="submit-btn" onclick="alert('Đề này đang được cập nhật')">Nộp Bài</button>
+                    <button class="next-btn" onclick="nextTest()">Đề Tiếp Theo</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentTest = 1;
+        const totalTests = 3;
+
+        const correctAnswers = {
+            1: { q1: "B", q2: "C", q3: "D", q4: "D", q5: "B" },
+            2: { q1: "B", q2: "B", q3: "A", q4: "C", q5: "A" }
+        };
+
+        function switchTest(testNumber) {
+            document.querySelectorAll('.test-content').forEach(test => {
+                test.classList.add('hidden');
+            });
+            document.getElementById('test' + testNumber).classList.remove('hidden');
+            
+            document.querySelectorAll('.test-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index + 1 === testNumber);
+            });
+            
+            document.getElementById('progressText').textContent = `Đề ${testNumber}/${totalTests}`;
+            currentTest = testNumber;
+            document.getElementById('result' + testNumber).style.display = 'none';
+            updateNavigationButtons();
+        }
+
+        function updateNavigationButtons() {
+            document.querySelector('.prev-btn').disabled = currentTest === 1;
+            document.querySelector('.next-btn').disabled = currentTest === totalTests;
+        }
+
+        function nextTest() {
+            if (currentTest < totalTests) switchTest(currentTest + 1);
+        }
+
+        function prevTest() {
+            if (currentTest > 1) switchTest(currentTest - 1);
+        }
+
+        function checkAnswers(testNumber) {
+            if (!correctAnswers[testNumber]) {
+                alert('Đề này chưa có đáp án!');
+                return;
+            }
+
+            let score = 0;
+            const totalQuestions = 5;
+            const resultDiv = document.getElementById('result' + testNumber);
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = document.querySelector(`#quizForm${testNumber} input[name="q${i}"]:checked`);
+                if (selectedOption && selectedOption.value === correctAnswers[testNumber]["q" + i]) {
+                    score++;
+                }
+            }
+
+            let resultHTML = `<div class="score">Kết quả: ${score}/${totalQuestions} câu đúng</div>`;
+            
+            if (score === totalQuestions) {
+                resultHTML += `<p style="color: #27ae60; text-align: center;">🎉 Xuất sắc!</p>`;
+            } else if (score >= 3) {
+                resultHTML += `<p style="color: #3498db; text-align: center;">👍 Khá tốt!</p>`;
+            } else {
+                resultHTML += `<p style="color: #e74c3c; text-align: center;">📚 Ôn tập lại nhé!</p>`;
+            }
+
+            resultHTML += `<div style="margin-top: 15px; padding: 15px; background: white; border-radius: 5px;">`;
+            resultHTML += `<p><strong>Đáp án đúng:</strong></p>`;
+            for (let i = 1; i <= totalQuestions; i++) {
+                resultHTML += `<p><strong>Câu ${i}:</strong> ${correctAnswers[testNumber]["q" + i]}</p>`;
+            }
+            resultHTML += `</div>`;
+
+            resultDiv.innerHTML = resultHTML;
+            resultDiv.style.display = "block";
+            resultDiv.className = score === totalQuestions ? "result correct" : "result incorrect";
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        updateNavigationButtons();
+    </script>
+</body>
+</html>
